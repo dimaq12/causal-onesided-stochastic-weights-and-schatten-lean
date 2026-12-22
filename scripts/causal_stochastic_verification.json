@@ -1,0 +1,590 @@
+{
+ "status": "ALL PASS",
+ "numpy": "2.2.6",
+ "checks": [
+  {
+   "name": "output-future/input-past constant of exp(-at) is at most 1",
+   "pass": true,
+   "value": 0.9990007079584515
+  },
+  {
+   "name": "the opposite orientation has products at least 1",
+   "pass": true,
+   "value": 1.0010005627291767
+  },
+  {
+   "name": "closed form of the two-sided product",
+   "pass": true
+  },
+  {
+   "name": "lower bound for the two-sided product",
+   "pass": true
+  },
+  {
+   "name": "averages on L^r(exp(-t/2)dt) have norm at most 1 for T=10,50,100",
+   "pass": true,
+   "largest": 0.997226076677148
+  },
+  {
+   "name": "for exp(+t/2) the norms of the averages grow like (exp(h/4)-1)/(h/4)",
+   "pass": true,
+   "norms": [
+    1.1988863062597728,
+    2.10774250571682,
+    4.9968358583491534,
+    37.40504049950637
+   ],
+   "formula": [
+    1.1868372752582685,
+    2.0952509210123833,
+    5.02196853568121,
+    38.64885916684397
+   ]
+  },
+  {
+   "name": "1/2 <= sup_h norm / K^(1/r) <= 2 for random pairs",
+   "pass": true,
+   "min": 0.7607276255236918,
+   "max": 0.9999999999999739
+  },
+  {
+   "name": "exponential kernel as a mixture of averages with total mass one",
+   "pass": true,
+   "error": 3.3084646133829665e-14
+  },
+  {
+   "name": "exponential modes on L^r(exp(-t/2)dt) have norm at most 1",
+   "pass": true,
+   "largest": 0.9758234723584641
+  },
+  {
+   "name": "causal matrices keep their norm under nonincreasing weights",
+   "pass": true,
+   "ratio": 0.7589608268882628
+  },
+  {
+   "name": "the norm may grow under increasing weights",
+   "pass": true,
+   "ratio": 1833.9008626732775
+  },
+  {
+   "name": "the same for nonnegative causal matrices on l^r",
+   "pass": true,
+   "ratio": 0.6951845715872302
+  },
+  {
+   "name": "commutator bound 2 K^(1/r) (L (2h)^beta)^2",
+   "pass": true,
+   "ratio": 0.0472276700677163
+  },
+  {
+   "name": "the least constants at p=2 are N^|1/2-1/q|",
+   "pass": true,
+   "min_quotient": 0.9962366885722352,
+   "max_quotient": 0.9999103915769967
+  },
+  {
+   "name": "the same test rejects the constants multiplied by 2^(-1/2), 0.98, 1.02 and 2^(1/2), in every case",
+   "pass": true
+  },
+  {
+   "name": "the example with window M N lies between (M-1)^(1/p) M^(-1/2) N^(1/q-1/2) and N^(1/q-1/2)",
+   "pass": true
+  },
+  {
+   "name": "Hilbert-Schmidt isometry",
+   "pass": true,
+   "error": 0.0
+  }
+ ],
+ "data": {
+  "two_sided_product": [
+   {
+    "r": 1.5,
+    "alpha": 0.5,
+    "T": 10.0,
+    "quadrature": 9.3230151575755,
+    "closed_form": 9.323015157575501,
+    "lower_bound": 3.3186191250885293
+   },
+   {
+    "r": 1.5,
+    "alpha": 0.5,
+    "T": 50.0,
+    "quadrature": 407321220.79530543,
+    "closed_form": 407321220.79530555,
+    "lower_bound": 144009798.67477173
+   },
+   {
+    "r": 1.5,
+    "alpha": 0.5,
+    "T": 100.0,
+    "quadrature": 1.0369411057174145e+19,
+    "closed_form": 1.0369411057174147e+19,
+    "lower_bound": 3.6661404377193016e+18
+   },
+   {
+    "r": 2.0,
+    "alpha": 0.5,
+    "T": 10.0,
+    "quadrature": 5.856795881983026,
+    "closed_form": 5.856795881983027,
+    "lower_bound": 1.484131591025766
+   },
+   {
+    "r": 2.0,
+    "alpha": 0.5,
+    "T": 50.0,
+    "quadrature": 115207838.93661736,
+    "closed_form": 115207838.93661742,
+    "lower_bound": 28801959.734954346
+   },
+   {
+    "r": 2.0,
+    "alpha": 0.5,
+    "T": 100.0,
+    "quadrature": 2.073882211434829e+18,
+    "closed_form": 2.073882211434829e+18,
+    "lower_bound": 5.184705528587072e+17
+   },
+   {
+    "r": 3.0,
+    "alpha": 0.5,
+    "T": 10.0,
+    "quadrature": 3.974579303405387,
+    "closed_form": 3.9745793034053873,
+    "lower_bound": 0.5936526364103064
+   },
+   {
+    "r": 3.0,
+    "alpha": 0.5,
+    "T": 50.0,
+    "quadrature": 18433116.841680076,
+    "closed_form": 18433116.84168009,
+    "lower_bound": 2304156.778796348
+   },
+   {
+    "r": 3.0,
+    "alpha": 0.5,
+    "T": 100.0,
+    "quadrature": 1.6591057691017802e+17,
+    "closed_form": 1.6591057691017805e+17,
+    "lower_bound": 2.073882211434829e+16
+   }
+  ],
+  "averages_exponential_weight": [
+   {
+    "r": 1.5,
+    "T": 10.0,
+    "sup_norm": 0.9944598480048967,
+    "two_sided_product": 9.323015157575501
+   },
+   {
+    "r": 1.5,
+    "T": 50.0,
+    "sup_norm": 0.9726044771163482,
+    "two_sided_product": 407321220.79530555
+   },
+   {
+    "r": 1.5,
+    "T": 100.0,
+    "sup_norm": 0.9459594689067655,
+    "two_sided_product": 1.0369411057174147e+19
+   },
+   {
+    "r": 3.0,
+    "T": 10.0,
+    "sup_norm": 0.997226076677148,
+    "two_sided_product": 3.9745793034053873
+   },
+   {
+    "r": 3.0,
+    "T": 50.0,
+    "sup_norm": 0.9862071167439163,
+    "two_sided_product": 18433116.84168009
+   },
+   {
+    "r": 3.0,
+    "T": 100.0,
+    "sup_norm": 0.9726044771163483,
+    "two_sided_product": 1.6591057691017805e+17
+   }
+  ],
+  "averages_increasing_exponential": [
+   {
+    "h": 1.3333333333333333,
+    "norm": 1.1988863062597728,
+    "whole_line": 1.1992430899271196,
+    "formula": 1.1868372752582685
+   },
+   {
+    "h": 5.333333333333333,
+    "norm": 2.10774250571682,
+    "whole_line": 2.117152233983163,
+    "formula": 2.0952509210123833
+   },
+   {
+    "h": 10.666666666666666,
+    "norm": 4.9968358583491534,
+    "whole_line": 5.074462346100928,
+    "formula": 5.02196853568121
+   },
+   {
+    "h": 21.333333333333332,
+    "norm": 37.40504049950637,
+    "whole_line": 39.052849329591474,
+    "formula": 38.64885916684397
+   }
+  ],
+  "two_weight_ratio": {
+   "min": 0.7607276255236918,
+   "max": 0.9999999999999739
+  },
+  "exponential_modes": [
+   {
+    "r": 1.5,
+    "lambda": 0.01,
+    "norm": 0.055117887140041566
+   },
+   {
+    "r": 1.5,
+    "lambda": 0.1,
+    "norm": 0.36767148141741646
+   },
+   {
+    "r": 1.5,
+    "lambda": 1.0,
+    "norm": 0.8446968733765946
+   },
+   {
+    "r": 1.5,
+    "lambda": 5.0,
+    "norm": 0.9525100723517785
+   },
+   {
+    "r": 3.0,
+    "lambda": 0.01,
+    "norm": 0.10214275972384561
+   },
+   {
+    "r": 3.0,
+    "lambda": 0.1,
+    "norm": 0.5353001474164277
+   },
+   {
+    "r": 3.0,
+    "lambda": 1.0,
+    "norm": 0.9161664098598357
+   },
+   {
+    "r": 3.0,
+    "lambda": 5.0,
+    "norm": 0.9758234723584641
+   }
+  ],
+  "least_constants": [
+   {
+    "range": "p=2, q<2, one average",
+    "N": 2,
+    "q": 1.0,
+    "constant": 1.4142135623730951,
+    "largest_ratio": 1.413918910045637
+   },
+   {
+    "range": "p=2, q<2, one average",
+    "N": 2,
+    "q": 1.5,
+    "constant": 1.122462048309373,
+    "largest_ratio": 1.122361466255343
+   },
+   {
+    "range": "p=2, q<2, one average",
+    "N": 4,
+    "q": 1.0,
+    "constant": 2.0,
+    "largest_ratio": 1.9993749088845152
+   },
+   {
+    "range": "p=2, q<2, one average",
+    "N": 4,
+    "q": 1.5,
+    "constant": 1.2599210498948732,
+    "largest_ratio": 1.2597521052478933
+   },
+   {
+    "range": "p=2, q<2, one average",
+    "N": 8,
+    "q": 1.0,
+    "constant": 2.8284271247461903,
+    "largest_ratio": 2.827395744731028
+   },
+   {
+    "range": "p=2, q<2, one average",
+    "N": 8,
+    "q": 1.5,
+    "constant": 1.414213562373095,
+    "largest_ratio": 1.4139924970837838
+   },
+   {
+    "range": "p=2, q>2, N averages with signs",
+    "N": 2,
+    "q": 3.0,
+    "constant": 1.122462048309373,
+    "largest_ratio": 1.1198284330302393
+   },
+   {
+    "range": "p=2, q>2, N averages with signs",
+    "N": 2,
+    "q": 8.0,
+    "constant": 1.2968395546510096,
+    "largest_ratio": 1.2935773536585324
+   },
+   {
+    "range": "p=2, q>2, N averages with signs",
+    "N": 3,
+    "q": 3.0,
+    "constant": 1.2009369551760027,
+    "largest_ratio": 1.1971853725898796
+   },
+   {
+    "range": "p=2, q>2, N averages with signs",
+    "N": 3,
+    "q": 8.0,
+    "constant": 1.509803648477105,
+    "largest_ratio": 1.5047499705462823
+   },
+   {
+    "range": "p=2, q>2, N averages with signs",
+    "N": 4,
+    "q": 3.0,
+    "constant": 1.2599210498948732,
+    "largest_ratio": 1.255495133598383
+   },
+   {
+    "range": "p=2, q>2, N averages with signs",
+    "N": 4,
+    "q": 8.0,
+    "constant": 1.681792830507429,
+    "largest_ratio": 1.6754637203292475
+   }
+  ],
+  "window_lower_bound": [
+   {
+    "p": 2.0,
+    "N": 2,
+    "q": 1.0,
+    "M": 2.0,
+    "ratio": 1.3540076945602713,
+    "lower_bound": 1.0000000000000002,
+    "upper_bound": 1.4142135623730951
+   },
+   {
+    "p": 2.0,
+    "N": 2,
+    "q": 1.0,
+    "M": 5.0,
+    "ratio": 1.3904440782611032,
+    "lower_bound": 1.2649110640673518,
+    "upper_bound": 1.4142135623730951
+   },
+   {
+    "p": 2.0,
+    "N": 2,
+    "q": 1.5,
+    "M": 2.0,
+    "ratio": 1.1021629906183588,
+    "lower_bound": 0.7937005259840998,
+    "upper_bound": 1.122462048309373
+   },
+   {
+    "p": 2.0,
+    "N": 2,
+    "q": 1.5,
+    "M": 5.0,
+    "ratio": 1.1143867968943486,
+    "lower_bound": 1.0039605768733644,
+    "upper_bound": 1.122462048309373
+   },
+   {
+    "p": 2.0,
+    "N": 8,
+    "q": 1.0,
+    "M": 2.0,
+    "ratio": 2.6140656963100097,
+    "lower_bound": 2.0000000000000004,
+    "upper_bound": 2.8284271247461903
+   },
+   {
+    "p": 2.0,
+    "N": 8,
+    "q": 1.0,
+    "M": 5.0,
+    "ratio": 2.744692293472967,
+    "lower_bound": 2.5298221281347035,
+    "upper_bound": 2.8284271247461903
+   },
+   {
+    "p": 2.0,
+    "N": 8,
+    "q": 1.5,
+    "M": 2.0,
+    "ratio": 1.3692904592696185,
+    "lower_bound": 1.0,
+    "upper_bound": 1.414213562373095
+   },
+   {
+    "p": 2.0,
+    "N": 8,
+    "q": 1.5,
+    "M": 5.0,
+    "ratio": 1.3964177543767915,
+    "lower_bound": 1.2649110640673515,
+    "upper_bound": 1.414213562373095
+   },
+   {
+    "p": 3.0,
+    "N": 2,
+    "q": 1.0,
+    "M": 2.0,
+    "ratio": 1.1846428746584898,
+    "lower_bound": 1.0000000000000002,
+    "upper_bound": 1.4142135623730951
+   },
+   {
+    "p": 3.0,
+    "N": 2,
+    "q": 1.0,
+    "M": 5.0,
+    "ratio": 1.056581556501213,
+    "lower_bound": 1.0039605768733644,
+    "upper_bound": 1.4142135623730951
+   },
+   {
+    "p": 3.0,
+    "N": 2,
+    "q": 1.5,
+    "M": 2.0,
+    "ratio": 0.9538559263539892,
+    "lower_bound": 0.7937005259840998,
+    "upper_bound": 1.122462048309373
+   },
+   {
+    "p": 3.0,
+    "N": 2,
+    "q": 1.5,
+    "M": 5.0,
+    "ratio": 0.8429759300415419,
+    "lower_bound": 0.7968440379316895,
+    "upper_bound": 1.122462048309373
+   },
+   {
+    "p": 3.0,
+    "N": 8,
+    "q": 1.0,
+    "M": 2.0,
+    "ratio": 2.31040178389348,
+    "lower_bound": 2.0000000000000004,
+    "upper_bound": 2.8284271247461903
+   },
+   {
+    "p": 3.0,
+    "N": 8,
+    "q": 1.0,
+    "M": 5.0,
+    "ratio": 2.0947380136343963,
+    "lower_bound": 2.0079211537467287,
+    "upper_bound": 2.8284271247461903
+   },
+   {
+    "p": 3.0,
+    "N": 8,
+    "q": 1.5,
+    "M": 2.0,
+    "ratio": 1.1898154705141897,
+    "lower_bound": 1.0,
+    "upper_bound": 1.414213562373095
+   },
+   {
+    "p": 3.0,
+    "N": 8,
+    "q": 1.5,
+    "M": 5.0,
+    "ratio": 1.0582311783873706,
+    "lower_bound": 1.0039605768733642,
+    "upper_bound": 1.414213562373095
+   },
+   {
+    "p": 6.0,
+    "N": 2,
+    "q": 1.0,
+    "M": 2.0,
+    "ratio": 1.061800361126208,
+    "lower_bound": 1.0000000000000002,
+    "upper_bound": 1.4142135623730951
+   },
+   {
+    "p": 6.0,
+    "N": 2,
+    "q": 1.0,
+    "M": 5.0,
+    "ratio": 0.8106129633302086,
+    "lower_bound": 0.7968440379316896,
+    "upper_bound": 1.4142135623730951
+   },
+   {
+    "p": 6.0,
+    "N": 2,
+    "q": 1.5,
+    "M": 2.0,
+    "ratio": 0.8457142093202277,
+    "lower_bound": 0.7937005259840998,
+    "upper_bound": 1.122462048309373
+   },
+   {
+    "p": 6.0,
+    "N": 2,
+    "q": 1.5,
+    "M": 5.0,
+    "ratio": 0.6441194504515025,
+    "lower_bound": 0.6324555320336759,
+    "upper_bound": 1.122462048309373
+   },
+   {
+    "p": 6.0,
+    "N": 8,
+    "q": 1.0,
+    "M": 2.0,
+    "ratio": 2.096581015758407,
+    "lower_bound": 2.0000000000000004,
+    "upper_bound": 2.8284271247461903
+   },
+   {
+    "p": 6.0,
+    "N": 8,
+    "q": 1.0,
+    "M": 5.0,
+    "ratio": 1.6147009899972888,
+    "lower_bound": 1.5936880758633791,
+    "upper_bound": 2.8284271247461903
+   },
+   {
+    "p": 6.0,
+    "N": 8,
+    "q": 1.5,
+    "M": 2.0,
+    "ratio": 1.059874135347152,
+    "lower_bound": 1.0,
+    "upper_bound": 1.414213562373095
+   },
+   {
+    "p": 6.0,
+    "N": 8,
+    "q": 1.5,
+    "M": 5.0,
+    "ratio": 0.8101390497369811,
+    "lower_bound": 0.7968440379316895,
+    "upper_bound": 1.414213562373095
+   }
+  ]
+ }
+}

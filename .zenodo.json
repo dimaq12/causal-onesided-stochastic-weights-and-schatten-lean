@@ -1,0 +1,45 @@
+{
+  "title": "Causal one-sided weights for stochastic convolutions and averages in Schatten classes",
+  "description": "<p>Paper and Lean 4 formalisation. Bounds for causal operators pass, with the same constant, to nonincreasing weights; the two-weight form of Sawyer's one-sided condition characterises the uniform boundedness of averages over the past and of scalar stochastic convolutions with exponential kernels, with explicit constants; and commutators with multiplication in time are controlled by a testing condition. Finite-dimensional forms of known obstructions to the averaging condition, on the diagonal of the Schatten classes, are included with formal proofs. The inequalities for averages and exponential kernels, the passage to nonincreasing weights and the lower bounds are formalised in Lean 4 with Mathlib. The consequences for vector-valued stochastic integrals are proved in the paper only.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "one-sided weights",
+    "stochastic maximal regularity",
+    "causal operators",
+    "commutators",
+    "averaging condition",
+    "Schatten classes",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.29345",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2608.20266",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2612.03762",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/dimaq12/laplacian-smr-mixed-endpoints-lean/releases/tag/v1.0.0",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

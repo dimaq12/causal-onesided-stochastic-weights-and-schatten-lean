@@ -1,0 +1,444 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Causal one-sided weights for stochastic convolutions and averages in Schatten classes},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize Lean: #1.\par}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Norm}[1]{\Bigl\lVert#1\Bigr\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[1]{\langle#1\rangle}
+\newcommand{\Am}[1]{A_{#1}^{-}}
+
+\title[Causal weights for stochastic convolutions]{Causal one-sided weights for stochastic convolutions and averages in Schatten classes}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 60H15; Secondary 42B20, 42B25, 46B20, 46L52, 68V20}
+\keywords{one-sided weights, stochastic maximal regularity, causal operators, commutators, averaging condition, Schatten classes}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+The second moment of a stochastic convolution at time $t$ depends only on the integrand before time $t$. We study weighted estimates which use this causality. Bounds for a causal operator pass, with the same constant, from a measure $\mu$ on the line to $d\mu$ for every nonincreasing $d$; hence weighted stochastic maximal regularity for $v\in A_{p/2}$ extends to $v\,d$ with the constant of $v$, and in particular, if the estimate holds on $(0,\infty)$, to $v\,e^{-\alpha t}$ uniformly in $\alpha\ge0$ and in the length of the time interval. The two-weight form of Sawyer's one-sided condition characterises the uniform two-weight boundedness of the averages over the past (with constants $\frac12$ and $2$) and of scalar stochastic convolutions with exponential kernels (with constants $2$ and $2e$). For non-negative self-adjoint operators on a Hilbert space and $p>2$ we obtain stochastic maximal $L^p$-regularity for all weights in the one-sided class. We also give a testing condition for commutators with multiplication in time, and include finite-dimensional forms, on $\ell^q_N$, of known obstructions to the averaging condition for Schatten classes. The inequalities for averages and exponential kernels, the transfer to nonincreasing weights, the testing condition and the lower bounds on $\ell^q_N$ are verified in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $W$ be a Brownian motion and let $K(t,s)$, $s<t$, be an operator-valued kernel. The stochastic integral operator
+\[
+S_Kg(t)=\int_0^tK(t,s)g(s)\dd W(s)
+\]
+is \emph{causal}: $S_Kg(t)$ depends only on the restriction of $g$ to $(0,t)$. Weighted $L^p$-bounds for such operators, and in particular weighted stochastic maximal regularity, were recently obtained by Lorist and Roodenburg \cite{LR} for time weights in the Muckenhoupt class $A_{p/2}(0,T)$; see also \cite{AV20,LV21} for earlier results. The class $A_{p/2}$ is symmetric under reflection of time, while the operators are not. In harmonic analysis the natural weights for causal operators are the one-sided weights introduced by Sawyer \cite{Saw86}; see \cite{MR93,MRT15} for maximal functions, \cite{MROT} for two weights, \cite{AFM97,CHL,GPW,Ler,WX} for singular integrals and martingale transforms, \cite{HR} for sparse domination of causal operators, and \cite{CK18} for deterministic maximal regularity. We consider these weights for stochastic convolutions.
+
+For $1<r<\infty$ a \emph{weight} (a measurable function $w\colon\R\to[0,\infty]$) belongs to $\Am r$ if
+\begin{equation}\label{eq:am}
+[w]_{\Am r}:=\sup_{c\in\R,\,l>0}\Bigl(\frac1l\int_c^{c+l}w\Bigr)\Bigl(\frac1l\int_{c-l}^cw^{-1/(r-1)}\Bigr)^{r-1}<\infty .
+\end{equation}
+The weight is tested on the later interval and its dual weight on the earlier one. This is the class for which the maximal operator over the past is bounded on $L^r(w)$; reflection of time gives $A_r^+$, the class for averages over the future. We follow the notation of \cite{Ler}. Every nonincreasing weight has $[w]_{\Am r}\le1$, and for $v\in\Am r$ the product $v\,d$ with nonincreasing $d$ remains in $\Am r$ with constant at most $[v]_{\Am r}$. In particular this holds for $e^{-\alpha t}$, $\alpha\ge0$, whose two-sided constant on $(0,T)$ is at most $e^{\alpha T}$ and grows like $e^{\alpha T}$ up to powers of $T$ (Proposition~\ref{prop:exp}).
+
+\subsection*{Results}
+Section~\ref{sec:transfer} concerns nonincreasing weights: if $S$ is causal and bounded with respect to a measure $\mu$ on the line, then it is bounded with the same constant with respect to $d\mu$ for every nonincreasing $d\ge0$. Neither linearity nor any property of the underlying space is needed. The truncated form of this principle is standard in input--output stability theory, and the same decomposition of a monotone function into half-line indicators is used for weak-type bounds of causal operators in \cite[Lemma~3.1]{Ler}; for linear kernel operators $T_K$ (Corollary~\ref{cor:smr}) the transfer also follows directly from the ideal property of $\gamma$-norms, while Theorem~\ref{thm:transfer} applies to nonlinear $S$ and directly to $S_K$ without the It\^o isomorphism. For the kernels $A^{1/2}e^{-(t-s)A}$ and $d=e^{-\alpha t}$, multiplication by $d^{1/p}$ replaces $A$ by $A+\alpha/p$ in the semigroup, and the result is a statement on shifts of the generator. Together with \cite{LR} it yields weighted bounds for the weights $v\,d$ with $v\in A_{p/2}(0,T)$, with constants independent of $d$; examples are the weights $t^\kappa e^{-\alpha t}$ with $-1<\kappa<\frac p2-1$ and $\alpha\ge0$.
+
+Section~\ref{sec:averages} contains a two-weight testing theorem for averages over the past and Section~\ref{sec:modes} the corresponding result for the stochastic convolutions with kernels $\lambda^{1/2}e^{-\lambda(t-s)}$, $\lambda>0$: they are uniformly bounded on $L^p(w)$, $p>2$, if and only if $w\in\Am{p/2}$. For one weight, sufficiency in both statements follows at once from Sawyer's theorem, since the operators are dominated by the maximal operator over the past; we prove the two-weight statement with the constants $\frac12$ and $2$ (and $2$ and $2e$ for exponential kernels), without maximal operators. By the spectral theorem and duality, non-negative self-adjoint operators on Hilbert spaces have stochastic maximal regularity on $L^p(w)$ for all $w\in\Am{p/2}$ (Theorem~\ref{thm:selfadjoint}).
+
+Section~\ref{sec:commutators} treats the commutators $[b,S]$ with a function $b$ of time through the kernel $\abs{b(t)-b(s)}^2$.
+
+Section~\ref{sec:schatten} is expository. It concerns the averaging condition $(S_p)$ (defined via stochastic convolutions in \cite[Definition~4.1]{LNVW} and via $\gamma$-averages on arbitrary Banach spaces in \cite[Definition~3.1]{LR}; see also \cite{NVW15}) for Schatten classes. Lorist and Roodenburg proved that $\cS^q(H)$ satisfies $(S_p)$ for $p>2$, $2\le q<\infty$ \cite[Theorem~3.15]{LR}. For infinite-dimensional $H$ it fails for $p=2<q$, because a Banach space satisfies $(S_2)$ if and only if it is isomorphic to a Hilbert space; this is \cite[Proposition~4.10]{LNVW}, which is stated for the averaging operators on an arbitrary Banach space (\cite[Theorem~4.9]{LNVW} is its form for UMD spaces with type $2$), with a shorter proof in \cite[Proposition~3.2]{LR}. It also fails for $q<2$, because type $2$ is necessary \cite[Proposition~5.1]{NVW15}; see \cite[Remark~3.16]{LR}. The proofs of these facts yield the corresponding lower bounds on $\ell^q_N$. We state them explicitly, together with formal proofs.
+
+\subsection*{Open questions}
+For a general kernel $K$ and a general weight in $\Am{p/2}$ we do not prove a one-sided analogue of the $T(1)$-type theorem \cite[Theorem~4.4]{LR}. Our results cover the products $v\,d$ for all kernels, and all of $\Am{p/2}$ for self-adjoint generators on Hilbert spaces. For commutators, our sufficient testing condition contains an $L^{r'}$-average of the oscillation of $b$ in the variable $s$, while the necessary one contains an $L^1$-average; we do not obtain a characterisation in terms of a one-sided Bloom space (compare \cite{Bloom,MRT94}).
+
+\subsection*{Formal verification}
+Statements followed by a line ``Lean'' have been verified in Lean~4 with Mathlib without additional hypotheses; Appendix~\ref{app} describes the setting of the formal statements and lists the remaining auxiliary declarations. The consequences for vector-valued stochastic integrals, that is Corollary~\ref{cor:smr}, the last assertion of Theorem~\ref{thm:modes}, Theorem~\ref{thm:selfadjoint}, Corollaries~\ref{cor:adapted} and~\ref{cor:holderexp}, Proposition~\ref{prop:upper} and the passage to Gaussian norms in Remark~\ref{rem:gauss}, are proved on paper only.
+
+\section{Transfer to nonincreasing weights}\label{sec:transfer}
+
+A set $D\subseteq\R$ is a \emph{lower set} if $t\in D$ and $s\le t$ imply $s\in D$. In the next theorem $Sg(t)$ and $\Phi(g(t))$ should be read as $p$-th powers of norms.
+
+\begin{theorem}\label{thm:transfer}
+Let $\mu$ be an $s$-finite Borel measure on $\R$, let $E$ be a set with a distinguished element $0$, let $\Phi\colon E\to[0,\infty]$ satisfy $\Phi(0)=0$, and let $\cG$ be a class of functions $g\colon\R\to E$ such that $\1_Dg\in\cG$ for all $g\in\cG$ and all lower sets $D$. Let $S$ map $\cG$ to measurable functions $\R\to[0,\infty]$, let $\Phi(g)$ be measurable for $g\in\cG$, and suppose that $S$ is causal: if $g,g'\in\cG$ agree on $(-\infty,t]$, then $Sg(t)=Sg'(t)$. If
+\[
+\int Sg\dd\mu\le C\int\Phi(g)\dd\mu\qquad(g\in\cG),
+\]
+then for every nonincreasing $w\colon\R\to[0,\infty]$
+\[
+\int Sg\;w\dd\mu\le C\int\Phi(g)\,w\dd\mu\qquad(g\in\cG).
+\]
+\end{theorem}
+\begin{proof}
+For $x>0$ let $D_x=\{w>x\}$, which is a lower set. By the layer-cake formula and Tonelli's theorem, $\int G\,w\dd\mu=\int_0^\infty\int_{D_x}G\dd\mu\dd x$ for all measurable $G\ge0$. If $t\in D_x$, then $g$ and $\1_{D_x}g$ agree on $(-\infty,t]$. Hence
+\[
+\int_{D_x}Sg\dd\mu=\int_{D_x}S(\1_{D_x}g)\dd\mu\le C\int\Phi(\1_{D_x}g)\dd\mu=C\int_{D_x}\Phi(g)\dd\mu,
+\]
+and integration over $x$ gives the claim.
+\end{proof}
+\leannote{\lean{lintegral_layer}, \lean{lintegral_mul_weight}, \lean{causal_transfer}; for $w=e^{-\alpha t}$, \lean{causal_transfer_exp}}
+
+Monotonicity cannot be dropped: for the shift $Sg(t)=\Phi(g(t-a))$, $a>0$, Lebesgue measure, and a class $\cG$ containing indicators of intervals, the weighted estimate with $C=1$ for all $a>0$ forces $w(t+a)\le w(t)$ for almost every $t$.
+
+\begin{corollary}\label{cor:smr}
+Let $p\in[2,\infty)$, $T\in(0,\infty]$, let $X,Y$ be Banach spaces and let $v$ be a weight on $(0,T)$. Suppose that
+\[
+T_Kg(t)=\bigl[s\mapsto\1_{\{s<t\}}K(t,s)g(s)\bigr]
+\]
+defines a bounded operator from $L^p((0,T),v;X)$ to $L^p((0,T),v;\gamma(0,T;Y))$ with norm $C$. Then for every nonincreasing $d\colon(0,T)\to(0,\infty)$ the operator $T_K$ extends to a bounded operator from $L^p((0,T),v\,d;X)$ to $L^p((0,T),v\,d;\gamma(0,T;Y))$ with norm at most $C$.
+\end{corollary}
+\begin{proof}
+The operator is causal, up to null sets: $\1_DT_Kg=\1_DT_K(\1_Dg)$ for every lower set $D$; if $T_K$ is defined by extension from a dense class invariant under multiplication by $\1_D$, this passes to the limit. The proof of Theorem~\ref{thm:transfer}, applied with $\mu=v\dd t$, $\cG=L^p(v;X)$, $Sg=\norm{T_Kg}^p$ and $\Phi=\norm{\cdot}^p$, uses only this property for the sets $D_x$ and gives the estimate for all $g\in L^p(v;X)$. The functions $g\1_{\{1/n\le d\le n\}}$ with $g\in L^p(v\,d;X)$ belong to $L^p(v;X)$ and are dense in $L^p(v\,d;X)$.
+\end{proof}
+
+\begin{remark}
+For a linear kernel operator $T_K$ as in Corollary~\ref{cor:smr}, the conclusion also has a one-line pointwise proof: for $s<t$ and nonincreasing $d>0$ the multiplier $m_t(s)=(d(t)/d(s))^{1/p}$ lies in $(0,1]$, so by the ideal property of $\gamma$-norms $d(t)^{1/p}\norm{T_Kg(t)}_\gamma=\norm{m_tT_K(d^{1/p}g)(t)}_\gamma\le\norm{T_K(d^{1/p}g)(t)}_\gamma$. Theorem~\ref{thm:transfer} is needed for nonlinear $S$ and for a direct application to $S_K$ without the It\^o isomorphism.
+\end{remark}
+
+The theorem applies directly to the operators $S_K$ and progressively measurable $g$ (with causality up to null sets as in Corollary~\ref{cor:smr}), with $Sg(t)=\E\norm{S_Kg(t)}^p$ and $\Phi(g(t))=\E\norm{g(t)}^p$, because multiplication by $\1_D$ preserves progressive measurability; alternatively one may use Corollary~\ref{cor:smr} and the It\^o isomorphism \cite{NVW07} on UMD spaces. Thus in \cite[Theorems~4.4 and~6.3]{LR} one may replace $w\in A_{p/2}(0,T)$ by $v\,d$, where $v$ satisfies the hypotheses made there on $w$ and $d$ is positive and nonincreasing. The constant is that for $v$ on $(0,T)$; it does not depend on $d$, but it may depend on $T$. If the estimate for $v$ holds on $(0,\infty)$, then for $d(t)=e^{-\alpha t}$ one obtains bounds uniform in $\alpha\ge0$ and, by restriction, in $T$. If $T<\infty$, the weight $e^{-\alpha t}$ itself lies in $A_{p/2}(0,T)$, but its constant does not remain bounded, as we now show. Here $[w]_{A_r(0,T)}$ is the supremum over intervals $J\subseteq(0,T)$ of the average of $w$ over $J$ times the $(r-1)$-st power of the average of $w^{-1/(r-1)}$ over $J$.
+
+\begin{proposition}\label{prop:exp}
+Let $1<r<\infty$ and $\alpha>0$, and put
+\[
+\Phi(T)=\Bigl(\frac1T\int_0^Te^{-\alpha t}\dd t\Bigr)\Bigl(\frac1T\int_0^Te^{\alpha t/(r-1)}\dd t\Bigr)^{r-1}\le[e^{-\alpha\cdot}]_{A_r(0,T)} .
+\]
+Then, with $x=\alpha T$,
+\[
+\Phi(T)=\frac{1-e^{-x}}{x}\Bigl(\frac{e^{x/(r-1)}-1}{x/(r-1)}\Bigr)^{r-1},
+\]
+so that $\Phi(T)\sim(r-1)^{r-1}x^{-r}e^x\to\infty$ as $T\to\infty$, whereas $[e^{-\alpha\cdot}]_{\Am r}\le1$.
+\end{proposition}
+\begin{proof}
+The formula follows by integration. If $w$ is nonincreasing, then the first factor in \eqref{eq:am} is at most $w(c)$ and the second at most $w(c)^{-1}$.
+\end{proof}
+\leannote{\lean{expWeight}, \lean{expWeight_antitone}, \lean{oneSided_expWeight}, \lean{expTwoSided}, \lean{expTwoSided_eq}, \lean{expTwoSided_tendsto}; for general nonincreasing weights \lean{oneSided_of_antitone}, \lean{oneSided_one} and, for products, \lean{OneSided.mul_antitone}. The formula, the divergence and the one-sided bound are formalised; the comparison with $[\,\cdot\,]_{A_r(0,T)}$ and the asymptotic equivalence are not formalised}
+
+\section{Averages over the past}\label{sec:averages}
+
+Let $a\colon\R\times\R\to[0,\infty]$ be measurable and, for $h>0$ and measurable $F\ge0$, let
+\[
+A^a_hF(t)=\frac1h\int_{t-h}^ta(t,s)F(s)\dd s,\qquad A_h=A_h^1 .
+\]
+We use the two-weight formulation: $w$ and $\sigma$ are measurable with values in $[0,\infty]$, and inputs are written as $f\sigma$. If $w$ is positive and finite almost everywhere and $\sigma=w^{-1/(r-1)}$, then $\int f^r\sigma=\int(f\sigma)^rw$ and one recovers $L^r(w)$. Let $r'=r/(r-1)$.
+
+\begin{theorem}\label{thm:averages}
+Let $1<r<\infty$ and $h>0$. Suppose that for all $c\in\R$ and $0<l\le h$
+\begin{equation}\label{eq:test}
+\int_c^{c+l}\Bigl(\int_{c-l}^ca(t,s)^{r'}\sigma(s)\dd s\Bigr)^{r-1}w(t)\dd t\le K\,l^r .
+\end{equation}
+Then for all measurable $f\ge0$
+\[
+\int_\R(A^a_h(f\sigma))^rw\le2^rK\int_\R f^r\sigma .
+\]
+\end{theorem}
+\begin{proof}
+For $l>0$ let $P_l(t)=[(n-1)l,nl)$ if $t\in[nl,(n+1)l)$, $n\in\mathbb Z$, and $B_lF(t)=l^{-1}\int_{P_l(t)}a(t,s)F(s)\dd s$. By H\"older's inequality with respect to $\sigma$ and \eqref{eq:test} with $c=nl$,
+\[
+\int_{nl}^{(n+1)l}(B_l(f\sigma))^rw\le l^{-r}\int_{(n-1)l}^{nl}f^r\sigma\cdot\int_{nl}^{(n+1)l}\Bigl(\int_{(n-1)l}^{nl}a(t,s)^{r'}\sigma(s)\dd s\Bigr)^{r-1}w(t)\dd t\le K\int_{(n-1)l}^{nl}f^r\sigma ,
+\]
+and summation over $n$ gives $\int(B_l(f\sigma))^rw\le K\int f^r\sigma$ for $l\le h$.
+
+Let $s\in[t-h,t)$ and let $j\ge0$ be minimal such that $s$ and $t$ lie in different intervals $[nl,(n+1)l)$ with $l=2^{-j}h$. Then $s\in P_l(t)$: for $j=0$ this follows from $t-s\le h$, and for $j\ge1$ because $s$ and $t$ lie in the two halves of one interval of length $2l$. Consequently
+\[
+A^a_hF\le\frac1h\sum_{j\ge0}\int_{P_{2^{-j}h}(t)}a(t,s)F(s)\dd s=\sum_{j\ge0}2^{-j}B_{2^{-j}h}F .
+\]
+The weights $2^{-j}$ have sum $2$, so H\"older's inequality gives $(A_h^aF)^r\le2^{r-1}\sum_j2^{-j}(B_{2^{-j}h}F)^r$, and integration gives the constant $2^{r-1}\cdot2\cdot K$.
+\end{proof}
+\leannote{\lean{pastAvg}, \lean{KernelTest}, \lean{rpow_lintegral_le}, \lean{rpow_setLIntegral_le}, \lean{prevCell}, \lean{exists_mem_prevCell}, \lean{cellOp}, \lean{cellOp_bound}, \lean{pastAvg_bound}}
+
+For $a=1$ condition \eqref{eq:test} for all $h$ is the two-weight form of \eqref{eq:am},
+\begin{equation}\label{eq:two}
+\int_c^{c+l}w\cdot\Bigl(\int_{c-l}^c\sigma\Bigr)^{r-1}\le K\,l^r\qquad(c\in\R,\ l>0).
+\end{equation}
+
+\begin{theorem}\label{thm:char}
+Let $1<r<\infty$, let $\sigma$ be integrable on bounded intervals, and let $M$ be the least constant with
+\[
+\norm{A_h(f\sigma)}_{L^r(w)}\le M\norm f_{L^r(\sigma)}\qquad(f\ge0,\ h>0).
+\]
+If $K$ is the least constant in \eqref{eq:two}, then $\frac12K^{1/r}\le M\le2K^{1/r}$.
+\end{theorem}
+\begin{proof}
+The upper bound is Theorem~\ref{thm:averages}. For the lower bound let $I=[c-l,c)$ and $f=\1_I$. If $t\in[c,c+l)$, then $I\subseteq[t-2l,t)$, so $A_{2l}(f\sigma)(t)\ge(2l)^{-1}\sigma(I)$. Hence $(2l)^{-r}\sigma(I)^r\int_c^{c+l}w\le M^r\sigma(I)$, and it remains to divide by $\sigma(I)$.
+\end{proof}
+\leannote{\lean{OneSided}, \lean{OneSided.kernelTest}, \lean{OneSided.pastAvg_bound}, \lean{mul_rpow_le_of_lower}, \lean{lintegral_indicator_energy}, \lean{oneSided_of_pastAvg_bound}}
+
+\begin{remark}
+Theorem~\ref{thm:char} concerns the averages for each fixed $h$. It is elementary and of a familiar type. For one weight, boundedness of the maximal operator $\sup_hA_h$ on $L^r(w)$ for $w\in\Am r$ is Sawyer's theorem \cite{Saw86}, with a short proof in \cite{MR93}, and implies the qualitative statement; two-weight inequalities for one-sided maximal functions are studied in \cite{MROT}. We use Sawyer's theorem in Theorem~\ref{thm:selfadjoint} only.
+\end{remark}
+
+\section{Exponential kernels}\label{sec:modes}
+
+For $\lambda>0$ consider $S_\lambda g(t)=\int_{-\infty}^t\lambda^{1/2}e^{-\lambda(t-s)}g(s)\dd W(s)$ for deterministic $g$. Its second moment is $\frac12E_\lambda(\abs g^2)$, where
+\[
+E_\lambda F(t)=\int_{-\infty}^t2\lambda e^{-2\lambda(t-s)}F(s)\dd s .
+\]
+By Gaussianity, $S_\lambda$ is bounded on $L^p(w)$, up to a constant depending on $p$, if and only if $E_\lambda$ is bounded on $L^{p/2}(w)$ for nonnegative functions.
+
+\begin{lemma}\label{lem:mix}
+Let $E^a_\lambda F(t)=\int_{-\infty}^t2\lambda e^{-2\lambda(t-s)}a(t,s)F(s)\dd s$. Then
+\[
+E^a_\lambda F=\int_0^\infty A^a_hF\;4\lambda^2he^{-2\lambda h}\dd h ,\qquad\int_0^\infty4\lambda^2he^{-2\lambda h}\dd h=1 .
+\]
+\end{lemma}
+\begin{proof}
+Tonelli's theorem and $\int_u^\infty4\lambda^2e^{-2\lambda h}\dd h=2\lambda e^{-2\lambda u}$ with $u=t-s$.
+\end{proof}
+\leannote{\lean{expMode}, \lean{mixMeasure}, \lean{lintegral_exp_tail}, \lean{lintegral_window_swap}, \lean{expMode_eq_mix}, \lean{mixMeasure_univ} (the bound $\le1$ for the mass, which is all that is used)}
+
+\begin{theorem}\label{thm:modes}
+Let $1<r<\infty$ and let $w,\sigma$ be as in Theorem~\ref{thm:char}. Let $M$ be the least constant with $\norm{E_\lambda(f\sigma)}_{L^r(w)}\le M\norm f_{L^r(\sigma)}$ for all $f\ge0$ and $\lambda>0$. Then $M\le2K^{1/r}$ and $K^{1/r}\le2eM$. In particular, for $p>2$ and a weight $w$, the operators $S_\lambda$, $\lambda>0$, are uniformly bounded on $L^p(w)$ if and only if $w\in\Am{p/2}$.
+\end{theorem}
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:mix}, Jensen's inequality and Theorem~\ref{thm:averages}. For the converse let $I=[c-l,c)$, $f=\1_I$ and $\lambda=1/(4l)$. If $t\in[c,c+l)$ and $s\in I$, then $t-s\le2l$ and $2\lambda e^{-2\lambda(t-s)}\ge(2el)^{-1}$. One concludes as in Theorem~\ref{thm:char}. In the one-weight case $\sigma=w^{-1/(r-1)}$ need not be assumed locally integrable: with $\sigma_n=\min(\sigma,n)$ and input $F=\sigma_n\1_I$ one has $F^rw\le\sigma_n\1_I$, and the argument gives \eqref{eq:two} for $\sigma_n$.
+\end{proof}
+\leannote{\lean{expMode_kernel_bound}, \lean{OneSided.expMode_bound}, \lean{oneSided_of_expMode_bound}; the assertion on the operators $S_\lambda$ and the last sentence of the proof are not formalised}
+
+\begin{theorem}\label{thm:selfadjoint}
+Let $A$ be a non-negative self-adjoint operator on a Hilbert space $H$, let $2<p<\infty$ and $w\in\Am{p/2}$. Then
+\begin{equation}\label{eq:sa}
+\Bigl(\int_\R\Bigl(\int_{-\infty}^t\norm{A^{1/2}e^{-(t-s)A}g(s)}_H^2\dd s\Bigr)^{p/2}w(t)\dd t\Bigr)^{1/p}\le C\Bigl(\int_\R\norm{g(t)}_H^pw(t)\dd t\Bigr)^{1/p}
+\end{equation}
+for all $g\in L^p(w;H)$, where $C$ depends only on $p$ and $w$. Conversely, if \eqref{eq:sa} holds for a weight $w$ and an operator $A$ whose spectrum contains $(0,\infty)$, then $w\in\Am{p/2}$.
+\end{theorem}
+\begin{proof}
+Put $r=p/2>1$ and let $G(t)$ be the inner integral on the left. Let $\varphi\ge0$ with $\int\varphi^{r'}w\le1$, and put $\psi=\varphi w$. By Tonelli's theorem
+\[
+\int G\varphi w\dd t=\int_\R\ip{Q_sg(s),g(s)}\dd s,\qquad Q_s=\int_s^\infty Ae^{-2(t-s)A}\psi(t)\dd t ,
+\]
+where the pairing is understood as a quadratic form. By the spectral theorem and Lemma~\ref{lem:mix}, reflected in time, its norm is at most
+\[
+\sup_{\lambda>0}\int_s^\infty\lambda e^{-2\lambda(t-s)}\psi(t)\dd t\le\tfrac12M^+\psi(s),\qquad M^+\psi(s)=\sup_{h>0}\frac1h\int_s^{s+h}\psi .
+\]
+Let $\sigma=w^{1-r'}$. H\"older's inequality gives
+\[
+\int G\varphi w\dd t\le\tfrac12\int\norm{g}^2M^+\psi\dd s\le\tfrac12\Bigl(\int\norm g^{2r}w\Bigr)^{1/r}\norm{M^+\psi}_{L^{r'}(\sigma)} .
+\]
+By \eqref{eq:am} we have $w\in\Am r$ if and only if $\sigma\in A_{r'}^+$, so $M^+$ is bounded on $L^{r'}(\sigma)$ by \cite{Saw86}. Finally $\int\psi^{r'}\sigma=\int\varphi^{r'}w\le1$. Taking the supremum over $\varphi$ proves \eqref{eq:sa}.
+
+Conversely, let $\lambda>0$ and let $x_n$ be unit vectors in the range of the spectral projection of $A$ for $(\lambda-\frac1n,\lambda+\frac1n)$, $n>1/\lambda$. Inserting $g=\eta\,x_n$ with scalar $\eta$ and letting $n\to\infty$, Fatou's lemma gives $\norm{\frac12E_\lambda(\abs\eta^2)}_{L^r(w)}\le C^2\norm{\abs\eta^2}_{L^r(w)}$. Since $\lambda>0$ is arbitrary, Theorem~\ref{thm:modes} applies.
+\end{proof}
+
+By the It\^o isometry and the equivalence of Gaussian moments, \eqref{eq:sa} is a weighted estimate for stochastic convolutions with deterministic integrands. For adapted integrands on $(0,T)$ it takes the following form. Let $U$ be a separable Hilbert space, let $W$ be a $U$-cylindrical Brownian motion, and let $\mathcal L_2(U,H)$ be the space of Hilbert--Schmidt operators.
+
+\begin{corollary}\label{cor:adapted}
+Let $A$ and $p$ be as in Theorem~\ref{thm:selfadjoint}, let $w\in\Am{p/2}$ be a weight on $\R$ and $0<T\le\infty$. For every progressively measurable $g\in L^p(\Omega\times(0,T),w;\mathcal L_2(U,H))$ the integral
+\[
+u(t)=\int_0^tA^{1/2}e^{-(t-s)A}g(s)\dd W(s)
+\]
+exists for almost every $t\in(0,T)$, has a version which is jointly measurable in $(\omega,t)$, and for this version $\norm u_{L^p(\Omega\times(0,T),w;H)}\le C\norm g_{L^p(\Omega\times(0,T),w;\mathcal L_2(U,H))}$, where $C$ depends only on $p$ and $w$.
+\end{corollary}
+\begin{proof}
+The operator $A\otimes I$ on $\mathcal L_2(U,H)=H\otimes U^*$ is non-negative and self-adjoint, and the constant in \eqref{eq:sa} does not depend on the operator. Extend $g$ by zero and apply \eqref{eq:sa} for almost every $\omega$. Taking expectations gives
+\[
+\E\int_0^T\Bigl(\int_0^t\norm{A^{1/2}e^{-(t-s)A}g(s)}^2_{\mathcal L_2(U,H)}\dd s\Bigr)^{p/2}w(t)\dd t\le C^p\norm g^p_{L^p(\Omega\times(0,T),w;\mathcal L_2(U,H))} .
+\]
+In particular, for almost every $t$ the $p/2$-th power of the inner integral has finite expectation, so that $u(t)$ exists. The dual weight $w^{-2/(p-2)}$ is integrable on bounded intervals by \eqref{eq:am}, so $g\in L^2(\Omega\times(0,t);\mathcal L_2(U,H))$ for finite $t\le T$ by H\"older's inequality. Hence for bounded $A$ the process $u$ is $A^{1/2}e^{-tA}\int_0^te^{sA}g(s)\dd W(s)$, which has a jointly measurable version. In general let $A_n=A\1_{[0,n]}(A)$ and let $u_n$ be the corresponding integral. By dominated convergence in the inner integral and the It\^o isometry, $u_n(t)\to u(t)$ in $L^2(\Omega;H)$ for almost every $t$; hence $u$ has a jointly measurable version as well. For fixed $t$ the Burkholder--Davis--Gundy inequality for $r\mapsto\int_0^rA^{1/2}e^{-(t-s)A}g(s)\dd W(s)$, $0\le r<t$, bounds $\E\norm{u(t)}^p$ by a constant depending on $p$ times the expectation of the $p/2$-th power of the inner integral, and integration over $t$ gives the claim.
+\end{proof}
+
+The corollary covers the restrictions to $(0,T)$ of weights in $\Am{p/2}$ on the line; we do not discuss weights which are only defined on $(0,T)$. For $w=1$ see \cite{NVW12}.
+
+\section{Commutators in time}\label{sec:commutators}
+
+Let $b\colon\R\to\R$ be measurable. The commutator of a stochastic integral operator with multiplication by $b$ is
+\[
+[b,S_K]g(t)=\int_{-\infty}^t(b(t)-b(s))K(t,s)g(s)\dd W(s),
+\]
+and the $k$-fold iterated commutator has the factor $(b(t)-b(s))^k$. For $S_\lambda$ the second moment is $\frac12E^a_\lambda(\abs g^2)$ with $a(t,s)=\abs{b(t)-b(s)}^{2k}$. The following is Lemma~\ref{lem:mix} combined with Theorem~\ref{thm:averages}.
+
+\begin{theorem}\label{thm:comm}
+Let $1<r<\infty$ and $m\in\R$. If $a(t,s)=\abs{b(t)-b(s)}^m$ satisfies \eqref{eq:test} for all $c\in\R$ and $l>0$, then for all $\lambda>0$ and $f\ge0$
+\[
+\norm{E_\lambda^a(f\sigma)}_{L^r(w)}\le2K^{1/r}\norm f_{L^r(\sigma)} .
+\]
+Conversely, if $\norm{A_h^a(f\sigma)}_{L^r(w)}^r\le C\norm f_{L^r(\sigma)}^r$ for all $h>0$ and $f\ge0$, then for all $c\in\R$ and $l>0$
+\begin{equation}\label{eq:osc}
+\int_c^{c+l}\Bigl(\frac1{2l}\int_{c-l}^ca(t,s)\sigma(s)\dd s\Bigr)^rw(t)\dd t\le C\int_{c-l}^c\sigma .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Only the converse needs an argument, and it is that of Theorem~\ref{thm:char}: insert $f=\1_{[c-l,c)}$ and $h=2l$.
+\end{proof}
+\leannote{\lean{osc}, \lean{measurable_osc}, \lean{commutator_bound}, \lean{oscillation_of_pastAvg_bound}}
+
+\begin{proposition}\label{prop:holder}
+Let $m,L,\beta\ge0$ and $\abs{b(t)-b(s)}\le L\abs{t-s}^\beta$ for all $s,t$. If $K$ is the constant in \eqref{eq:two}, then with $a=\abs{b(t)-b(s)}^m$
+\[
+\norm{A^a_h(f\sigma)}_{L^r(w)}\le2K^{1/r}\bigl(L(2h)^\beta\bigr)^m\norm f_{L^r(\sigma)}\qquad(h>0).
+\]
+\end{proposition}
+\begin{proof}
+In \eqref{eq:test} with $l\le h$ one has $0<t-s<2h$, so \eqref{eq:test} holds with $(L(2h)^\beta)^{mr}K$.
+\end{proof}
+\leannote{\lean{OneSided.kernelTest_of_le}, \lean{commutator_holder}}
+
+\begin{corollary}\label{cor:holderexp}
+Under the assumptions of Proposition~\ref{prop:holder},
+\[
+\norm{E_\lambda^a(f\sigma)}_{L^r(w)}\le2K^{1/r}\,\Gamma(2+\beta m)\,L^m\lambda^{-\beta m}\norm f_{L^r(\sigma)}\qquad(\lambda>0).
+\]
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:mix}, Minkowski's inequality and Proposition~\ref{prop:holder} the constant is at most $2K^{1/r}L^m\int_0^\infty(2h)^{\beta m}4\lambda^2he^{-2\lambda h}\dd h$. Substitute $x=2\lambda h$.
+\end{proof}
+
+For $m=2k$ this bounds the $k$-fold commutator of $S_\lambda$ with a H\"older function by a multiple of $\lambda^{-\beta k}$ for all pairs satisfying \eqref{eq:two}. Since $[b,T_K]$ has the kernel $(b(t)-b(s))K(t,s)$, Corollary~\ref{cor:smr} applies to it: an unweighted bound, or a bound for a weight $v$, extends with the same constant to $v\,d$ with $d$ nonincreasing.
+
+\section{Averages on the diagonal of Schatten classes}\label{sec:schatten}
+
+The obstructions in this section are known; we give their finite-dimensional forms with explicit constants. For $0<q<\infty$ let $\cS^q_N$ be the space of complex $N\times N$ matrices with $\norm M_{\cS^q}=(\sum_i\mu_i^{q/2})^{1/q}$, where $\mu_i$ are the eigenvalues of $M^*M$. For a diagonal matrix this is the $\ell^q$-norm of the diagonal, so the diagonal of $\cS^q_N$ is $\ell^q_N$; the lower bounds below take place there and do not use non-commutativity. For $f\colon\R\to\C^N$, identified with a diagonal matrix, and $h>0$ let
+\[
+\mathcal Q_hf(t)=\operatorname{diag}\Bigl(\Bigl(\frac1h\int_{t-h}^t\abs{f_n(s)}^2\dd s\Bigr)^{1/2}\Bigr)_{n}
+\]
+be the square function of $\mathcal A_hf(t)=[s\mapsto h^{-1/2}\1_{[t-h,t)}(s)f(s)]$.
+\leannote{\lean{schattenNorm}, \lean{eigenvalues_diagonal}, \lean{schattenNorm_diagonal}, \lean{schattenNorm_two}, \lean{sqAvg}}
+
+By \cite[Proposition~5.1 and the remark after its proof]{NVW15}, boundedness of such averages from $L^p(X)$ to $L^p(\gamma(X))$ forces $X$ to have type $2$ and $p\ge2$. For $\ell^q_N$, $q<2$, this reads as follows.
+
+\begin{theorem}\label{thm:qsmall}
+Let $0<p,q<\infty$ and suppose that $\norm{\mathcal Q_hf}_{L^p(\R;\cS^q)}\le C\norm f_{L^p(\R;\cS^q)}$ for all $h>0$ and all measurable diagonal $f$. Then
+\[
+C\ge(M-1)^{1/p}M^{-1/2}\,N^{1/q-1/2}\qquad(M>1).
+\]
+In particular $C\ge2^{-1/2}N^{1/q-1/2}$ for $p\ge2$, and $C\ge N^{1/q-1/2}$ if $p=2$. For $p<2$ the right-hand side is unbounded in $M$, so no finite $C$ exists, in accordance with \cite[Proposition~5.1]{NVW15}; for $p>2$ the best choice is $M=p/(p-2)$.
+\end{theorem}
+\begin{proof}
+Let $f(s)=e_{nn}$ for $s\in[n,n+1)$, $0\le n<N$, and $f=0$ elsewhere, so that $\norm f_{L^p(\cS^q)}^p=N$. Let $h=MN$. For $t\in[N,MN)$ the window contains $[0,N)$, hence $\mathcal Q_hf(t)=(MN)^{-1/2}I$ and $\norm{\mathcal Q_hf(t)}_{\cS^q}=M^{-1/2}N^{1/q-1/2}$ on an interval of length $(M-1)N$. Take $M=2$, and let $M\to\infty$ if $p=2$.
+\end{proof}
+\leannote{\lean{AveragingBound}, \lean{sum_ite_rpow}, \lean{averagingBound_window}, \lean{averagingBound_growth}, \lean{averagingBound_growth_two}, \lean{le_of_forall_window}}
+
+For $p=2<q$ a single average is bounded uniformly in $N$, and one has to use several windows. For $h_1,\dots,h_N>0$, functions $f_1,\dots,f_N$ and signs $\eps$, denote by $\mathcal Q^\eps(f_m)(t)$ the diagonal matrix with the entries
+\[
+\Bigl(\int_\R\Bigl|\sum_{m=1}^N\eps_mh_m^{-1/2}\1_{[t-h_m,t)}(s)f_{m,n}(s)\Bigr|^2\dd s\Bigr)^{1/2},\qquad1\le n\le N .
+\]
+If the averages are $R$-bounded on $L^2(X)$ with constant $C$, then $X$ has cotype $2$ with constant at most $C$ by \cite[Proposition~4.10]{LNVW}; see also \cite[Proposition~3.2]{LR} for a shorter proof with a larger constant. Applied to the diagonal matrix units $x_n=e_{nn}$ in $\cS^q_N$ this gives $N^{1/2}\le C\,N^{1/q}$. We state this case for square functions.
+
+\begin{theorem}[after {\cite[Proposition~4.10]{LNVW}} and {\cite[Proposition~3.2]{LR}}]\label{thm:edge}
+Let $0<q<\infty$ and suppose that for all $h_m>0$ and all measurable diagonal $f_1,\dots,f_N$
+\[
+\E_\eps\norm{\mathcal Q^\eps(f_m)}_{L^2(\R;\cS^q)}^2\le C^2\,\E_\eps\Norm{\sum_m\eps_mf_m}_{L^2(\R;\cS^q)}^2 .
+\]
+Then $C\ge N^{1/2-1/q}$.
+\end{theorem}
+\begin{proof}
+We follow the cited proofs. Let $B>1$, $f_m=\1_{[0,1)}e_{mm}$ and $h_m=B^m$, $1\le m\le N$. The right-hand side is $C^2N^{2/q}$. For $t\in[B^{m-1},B^m)$ the window $[t-h_m,t)$ contains $[0,1)$, so the $m$-th entry equals $B^{-m/2}$ and $\norm{\mathcal Q^\eps(f_m)(t)}^2_{\cS^q}\ge B^{-m}$ on an interval of length $B^m(1-B^{-1})$. Summation over $m$ gives $(1-B^{-1})N\le C^2N^{2/q}$. For $B=2$ this is the computation in \cite{LR}; letting $B\to\infty$, as in \cite{LNVW}, gives the claim.
+\end{proof}
+\leannote{\lean{sgn}, \lean{norm_sgn}, \lean{sqSum}, \lean{RandomizedAveragingBound}, \lean{randomizedAveragingBound_base}, \lean{randomizedAveragingBound_growth}; the expectation is written as a sum over all signs}
+
+A related bound for the diagonal operator with entries $4^n$ is used in the companion paper \cite{Ser}.
+
+\begin{proposition}\label{prop:upper}
+The inequality of Theorem~\ref{thm:qsmall} holds for $p\ge2$ and $1\le q\le2$ with $C=N^{1/q-1/2}$, and that of Theorem~\ref{thm:edge} for $q\ge2$ with $C=N^{1/2-1/q}$. The same is true for matrix-valued functions $f$ and $f_m$, with the norm of $\gamma(\R;\cS^q_N)$, defined with the second moment of the Gaussian sums, in place of the square function.
+\end{proposition}
+\begin{proof}
+If $q\le2$, then $\norm M_{\cS^q}\le N^{1/q-1/2}\norm M_{\cS^2}$ and $\norm M_{\cS^2}\le\norm M_{\cS^q}$. The $\gamma(\R;\cS^2_N)$-norm of $\mathcal A_hf(t)$ is $(A_h(\norm f_{\cS^2}^2)(t))^{1/2}$, and $A_h$ is a contraction on $L^{p/2}(\R)$. If $q\ge2$, the two inequalities between the norms are $\norm M_{\cS^q}\le\norm M_{\cS^2}\le N^{1/2-1/q}\norm M_{\cS^q}$, and on $L^2(\R;\cS^2_N)$ every $\mathcal A_h$ is an isometry, so that by orthogonality of the signs both sides equal $\sum_m\norm{f_m}^2_{L^2(\cS^2)}$ for $q=2$.
+\end{proof}
+
+Hence, for square functions of diagonal functions and $p=2$, the least constant in Theorem~\ref{thm:qsmall} is $N^{1/q-1/2}$ if $1\le q\le2$, and the least constant in Theorem~\ref{thm:edge} is $N^{1/2-1/q}$ if $2\le q<\infty$.
+
+\begin{proposition}\label{prop:hs}
+Let $h>0$ and let $f\colon\R\to\C^{N\times N}$ be measurable. Then
+\[
+\int_\R\frac1h\int_{t-h}^t\norm{f(s)}_{\cS^2}^2\dd s\dd t=\int_\R\norm{f(t)}_{\cS^2}^2\dd t .
+\]
+\end{proposition}
+\begin{proof}
+Tonelli's theorem.
+\end{proof}
+\leannote{\lean{lintegral_pastAvg}, \lean{hilbertSchmidt_isometry}}
+
+\begin{remark}\label{rem:gauss}
+Theorems~\ref{thm:qsmall} and~\ref{thm:edge} are stated for square functions. In Theorem~\ref{thm:edge} the lower bound is the same for the Gaussian norms, since $\E\norm G_{\ell^q}^2\ge\max_n\E\abs{G_n}^2$ for every Gaussian vector $G=(G_n)$, whatever its correlations. In Theorem~\ref{thm:qsmall} the coordinates of the Gaussian sum are independent, because the functions $f_n$ have disjoint supports. If $1\le q<2$ and $(\gamma_n)$ are independent standard Gaussian variables, Jensen's inequality gives $\E\norm{(\gamma_n)}^2_{\ell^q}\ge(N\,\E\abs{\gamma_1}^q)^{2/q}\ge\frac2\pi N^{2/q}$, so the lower bounds remain true after multiplication by $(2/\pi)^{1/2}$.
+\end{remark}
+
+The following table summarises the ranges for $p\in[2,\infty)$ and $q\in[1,\infty)$. The constants are those for square functions of diagonal functions; they refer to a single average in the last two rows and to randomised averages in the other rows. The statements on $\cS^q(\ell^2)$ are due to the authors cited.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Constant on $\ell^q_N$ & $\cS^q(\ell^2)\in(S_p)$\\
+\midrule
+$p>2$, $q\ge2$ & bounded in $N$ \cite[Theorem~3.15]{LR} & yes \cite[Theorem~3.15]{LR}\\
+$p=2$, $q\ge2$ & $N^{1/2-1/q}$ & only for $q=2$ \cite[Proposition~4.10]{LNVW}\\
+$p=2$, $q<2$ & $N^{1/q-1/2}$ & no \cite[Proposition~5.1]{NVW15}\\
+$p>2$, $q<2$ & from $2^{-1/2}N^{1/q-1/2}$ to $N^{1/q-1/2}$ & no \cite[Proposition~5.1]{NVW15}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\appendix
+\section{The formal development}\label{app}
+
+The library \texttt{CausalStochastic} uses Lean~4.36.0 and Mathlib~4.36.0. All declarations lie in the namespace \texttt{CausalStochastic}. In the modules for averages, weights, transfer, modes and commutators, functions of time take values in $[0,\infty]$ and integrals are Lebesgue integrals of such functions, so no integrability has to be assumed; in \texttt{Schatten}, the square functions \lean{sqAvg} and \lean{sqSum} apply \nolinkurl{ENNReal.toReal} to the window integrals, so an entry that is not square-integrable over a window evaluates to $0$. The formal statements concern second moments: $F$ stands for $\norm g^2$ and $r$ for $p/2$. Stochastic integrals, spaces of $\gamma$-radonifying operators, semigroups and the condition $(S_p)$ itself do not occur in the library; their role is played by the averages, the operators $E^a_\lambda$ and the square functions on diagonal matrices. The transfer to nonincreasing weights is formalised in the generality of Theorem~\ref{thm:transfer}. The Schatten norm is defined for all matrices, but the lower bounds concern diagonal ones. The positive result for $p>2$, $2\le q<\infty$ is cited and not formalised. The declarations not mentioned in the text are the following auxiliary facts.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+Declaration & Content\\
+\midrule
+\lean{measurable_cellOp} & measurability of $B_lF$\\
+\lean{iUnion_cells} & the intervals $[nl,(n+1)l)$ cover the line\\
+\lean{floor_eq_of_mem_cell} & $\lfloor t/l\rfloor=n$ on $[nl,(n+1)l)$\\
+\lean{lintegral_eq_tsum_cells} & an integral as a sum over these intervals\\
+\lean{geomMeasure} & the measure with masses $2^{-j}$, $j\ge0$\\
+\lean{lintegral_geomMeasure} & integration with respect to this measure\\
+\lean{tsum_half_pow} & $\sum_j2^{-j}=2$\\
+\lean{geomMeasure_univ} & its total mass is $2$\\
+\lean{measurable_mixDensity} & measurability of the density in Lemma~\ref{lem:mix}\\
+\lean{sFinite_mixMeasure} & the mixing measure is $s$-finite\\
+\lean{measurable_pastAvg_uncurry} & joint measurability of $(t,h)\mapsto A^a_hF(t)$\\
+\lean{measurable_pastAvg_window} & measurability of $h\mapsto A^a_hF(t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AV20} A.~Agresti and M.~Veraar, \emph{Stability properties of stochastic maximal $L^p$-regularity}, J. Math. Anal. Appl. \textbf{482} (2020), no.~2, 123553.
+\bibitem{AFM97} H.~Aimar, L.~Forzani, and F.~J. Mart\'in-Reyes, \emph{On weighted inequalities for singular integrals}, Proc. Amer. Math. Soc. \textbf{125} (1997), no.~7, 2057--2064.
+\bibitem{Bloom} S.~Bloom, \emph{A commutator theorem and weighted BMO}, Trans. Amer. Math. Soc. \textbf{292} (1985), no.~1, 103--122.
+\bibitem{CHL} W.~Chen, R.~Han, and M.~T. Lacey, \emph{Weighted estimates for one-sided martingale transforms}, Proc. Amer. Math. Soc. \textbf{148} (2020), no.~1, 235--245.
+\bibitem{CK18} R.~Chill and S.~Kr\'ol, \emph{Weighted inequalities for singular integral operators on the half-line}, Studia Math. \textbf{243} (2018), no.~2, 171--206.
+\bibitem{GPW} A.~W. Green, L.~Petrov, and B.~D. Wick, \emph{An $A_2$ theorem for one-sided Calder\'on--Zygmund operators}, arXiv:2511.23313v1, 2025.
+\bibitem{HR} T.~Hyt\"onen and A.~Ros\'en, \emph{Causal sparse domination of Beurling maximal regularity operators}, J. Anal. Math. \textbf{150} (2023), 645--672.
+\bibitem{Ler} A.~K. Lerner, \emph{The one-sided $A_2$ theorem via sparse domination}, arXiv:2612.03762v2, 2026.
+\bibitem{LNVW} E.~Lorist, J.~van Neerven, M.~Veraar, and L.~Weis, \emph{Necessary conditions for deterministic and stochastic maximal regularity}, arXiv:2608.20266v2, 2026.
+\bibitem{LR} E.~Lorist and F.~B. Roodenburg, \emph{New thoughts on stochastic maximal regularity: a harmonic analytic approach}, arXiv:2612.29345v1, 2026.
+\bibitem{LV21} E.~Lorist and M.~Veraar, \emph{Singular stochastic integral operators}, Anal. PDE \textbf{14} (2021), no.~5, 1443--1507.
+\bibitem{MR93} F.~J. Mart\'in-Reyes, \emph{New proofs of weighted inequalities for the one-sided Hardy--Littlewood maximal functions}, Proc. Amer. Math. Soc. \textbf{117} (1993), no.~3, 691--698.
+\bibitem{MROT} F.~J. Mart\'in-Reyes, P.~Ortega Salvador, and A.~de~la Torre, \emph{Weighted inequalities for one-sided maximal functions}, Trans. Amer. Math. Soc. \textbf{319} (1990), no.~2, 517--534.
+\bibitem{MRT94} F.~J. Mart\'in-Reyes and A.~de~la Torre, \emph{One-sided BMO spaces}, J. London Math. Soc. (2) \textbf{49} (1994), no.~3, 529--542.
+\bibitem{MRT15} F.~J. Mart\'in-Reyes and A.~de~la Torre, \emph{Sharp weighted bounds for one-sided maximal operators}, Collect. Math. \textbf{66} (2015), no.~2, 161--174.
+\bibitem{NVW07} J.~van Neerven, M.~Veraar, and L.~Weis, \emph{Stochastic integration in UMD Banach spaces}, Ann. Probab. \textbf{35} (2007), no.~4, 1438--1478.
+\bibitem{NVW12} J.~van Neerven, M.~Veraar, and L.~Weis, \emph{Stochastic maximal $L^p$-regularity}, Ann. Probab. \textbf{40} (2012), no.~2, 788--812.
+\bibitem{NVW15} J.~van Neerven, M.~Veraar, and L.~Weis, \emph{On the $R$-boundedness of stochastic convolution operators}, Positivity \textbf{19} (2015), no.~2, 355--384.
+\bibitem{Saw86} E.~Sawyer, \emph{Weighted inequalities for the one-sided Hardy--Littlewood maximal functions}, Trans. Amer. Math. Soc. \textbf{297} (1986), no.~1, 53--61.
+\bibitem{Ser} D.~Serikov, \emph{Stochastic maximal regularity of the Laplacian at the mixed endpoints}, release \texttt{v1.0.0}, 2026, \url{https://github.com/dimaq12/laplacian-smr-mixed-endpoints-lean}.
+\bibitem{WX} L.~Wu and G.~Xie, \emph{Sharp $A_p$ bounds for one-sided Calder\'on--Zygmund operators}, arXiv:2612.10151v1, 2026.
+\end{thebibliography}
+\end{document}
